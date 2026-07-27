@@ -1,0 +1,20 @@
+======================================================================
+STEP 0: LOAD RAW DATA
+======================================================================
+Raw rows loaded: 1,067,371
+Columns: ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'CustomerID', 'Country']
+Date range: 2009-12-01 07:45:00 -> 2011-12-09 12:50:00
+
+STEP 1: Removed 34,335 exact duplicate rows -> 1,033,036 rows remain
+STEP 2: Removed 6 'Adjust bad debt' ledger rows -> 1,033,030 rows remain
+STEP 3: Backfilled 4,275 missing Description values (363 still unresolved -> labeled UNKNOWN PRODUCT)
+STEP 4: Removed 6,014 zero-price operational/inventory rows (~820,073 units of damages/samples/stock corrections) -> 1,027,016 rows remain
+STEP 5: Flagged 19,104 cancellation line items (kept, not deleted)
+STEP 6: Standardized dtypes. 229,201 rows (22.3%) are guest checkouts with no CustomerID - kept for revenue totals, excluded from customer-level RFM.
+STEP 7: Flagged 41,365 statistical Quantity outliers (retained - verified as repeat wholesale customers, not errors)
+
+FINAL CLEANED SHAPE: (1027016, 15)
+Rows removed in cleaning: 40,355 (3.8%)
+Date range preserved: 2009-12-01 07:45:00 -> 2011-12-09 12:50:00
+
+Saved cleaned data -> /tmp/project/data/cleaned/online_retail_cleaned.csv (136.0 MB)
